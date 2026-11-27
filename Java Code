@@ -1,0 +1,55 @@
+import java.util.Scanner;
+
+	public class RecursiveLinearSearch 
+	{
+
+	static int recursive(int a[],int index,int key,int size) 
+	{
+		if(index == size) 					
+		{
+			return -1;
+		}
+		
+		if(a[index]==key) 
+		{
+			return index;
+		}
+		return recursive( a, index+1, key, size);
+	}
+	
+	
+	public static void main(String[] args) 
+	{
+		// TODO Auto-generated method stub
+		Scanner sc = new Scanner(System.in);
+		
+		System.out.println("Enter size of array");
+		int size =sc.nextInt();
+		
+		int a[] = new int[size];
+		
+		System.out.println("Enter element in an array");
+		
+		for(int i=0;i<size;i++) 
+		{
+			a[i]=sc.nextInt();
+		}
+		
+		System.out.println("Enter the key value");
+		int key = sc.nextInt();
+		
+		long start = System.nanoTime();
+		int res = recursive(a,0,key,size);
+		long stop = System.nanoTime();
+		if(res == -1) 
+		{
+			System.out.println("ELEMENT NOT FOUND");
+		}
+		else 
+		{
+			System.out.println("YES ELEMENT FOUND");
+		}
+		System.out.println("Time taken = "+(stop-start) +" nano seconds");
+	}
+
+}
